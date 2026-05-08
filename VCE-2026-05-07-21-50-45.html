@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Surpresa Especial</title>
+    <style>
+        /* Estilos Gerais */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 450px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        /* Botão Interativo */
+        #reveal-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+
+        #reveal-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        #reveal-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Espaço da Foto */
+        #photo-container {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .surprise-photo {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Animação de Surgimento */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Tenho algo para te mostrar...</h1>
+        
+        <button id="reveal-btn" onclick="revelarSurpresa()">Aperte aqui</button>
+
+        <div id="photo-container">
+            <img src="1000171114.jpg" alt="Surpresa" class="surprise-photo">
+        </div>
+    </div>
+
+    <script>
+        function revelarSurpresa() {
+            const btn = document.getElementById('reveal-btn');
+            const photoDiv = document.getElementById('photo-container');
+            
+            // Esconde o botão e mostra a foto
+            btn.style.display = 'none';
+            photoDiv.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
